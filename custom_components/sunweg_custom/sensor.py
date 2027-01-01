@@ -49,6 +49,7 @@ from homeassistant.helpers.entity import DeviceInfo
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .const import DOMAIN, CONF_PLANT_NAME
+from .energy import energy_kwh
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -130,9 +131,7 @@ SENSORS: list[SunWegSensorDescription] = [
         device_class=SensorDeviceClass.ENERGY,
         state_class=SensorStateClass.TOTAL,
         icon="mdi:solar-power",
-        value_fn=lambda d: _parse_numeric(
-            d.get("eday_usina"), {"MWh": 1000.0, "kWh": 1.0}
-        ),
+        value_fn=lambda d: energy_kwh(d.get("eday_usina")),
     ),
     SunWegSensorDescription(
         key="plant_energy_month",
@@ -141,7 +140,7 @@ SENSORS: list[SunWegSensorDescription] = [
         device_class=SensorDeviceClass.ENERGY,
         state_class=SensorStateClass.TOTAL,
         icon="mdi:solar-power",
-        value_fn=lambda d: d.get("emonth"),
+        value_fn=lambda d: energy_kwh(d.get("emonth")),
     ),
     SunWegSensorDescription(
         key="plant_energy_year",
@@ -159,9 +158,7 @@ SENSORS: list[SunWegSensorDescription] = [
         device_class=SensorDeviceClass.ENERGY,
         state_class=SensorStateClass.TOTAL_INCREASING,
         icon="mdi:solar-power",
-        value_fn=lambda d: _parse_numeric(
-            d.get("etotal_usina"), {"MWh": 1000.0, "kWh": 1.0}
-        ),
+        value_fn=lambda d: energy_kwh(d.get("etotal_usina")),
     ),
     # ── Power ─────────────────────────────────────────────────────────────────
     SunWegSensorDescription(
@@ -398,8 +395,8 @@ class SunWegSensor(CoordinatorEntity, SensorEntity):
     def native_value(self) -> Any:
         """Return the current state of this sensor.
 
-        Numeric sensors (those with a unit of measurement) fall back to 0
-        instead of returning None so HA never shows an 'unknown' state.
+        Non-energy numeric sensors fall back to 0. Missing or invalid energy
+        readings stay unknown to avoid recording a false counter reset.
 
         The problems sensor always reports 0 at night: the inverter produces
         false alerts (zero power, no updates) when there is no sunlight, so
@@ -408,7 +405,11 @@ class SunWegSensor(CoordinatorEntity, SensorEntity):
         if self.entity_description.key == "plant_problems" and self._is_nighttime():
             return 0
         value = self.entity_description.value_fn(self.coordinator.data or {})
-        if value is None and self.entity_description.native_unit_of_measurement is not None:
+        if (
+            value is None
+            and self.entity_description.native_unit_of_measurement is not None
+            and self.entity_description.device_class != SensorDeviceClass.ENERGY
+        ):
             return 0
         return value
 
