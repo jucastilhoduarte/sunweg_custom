@@ -49,7 +49,7 @@ from homeassistant.helpers.entity import DeviceInfo
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .const import DOMAIN, CONF_PLANT_NAME
-from .energy import energy_kwh
+from .energy import annual_energy_kwh, energy_kwh
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -149,7 +149,7 @@ SENSORS: list[SunWegSensorDescription] = [
         device_class=SensorDeviceClass.ENERGY,
         state_class=SensorStateClass.TOTAL,
         icon="mdi:solar-power",
-        value_fn=lambda d: d.get("eyear"),
+        value_fn=annual_energy_kwh,
     ),
     SunWegSensorDescription(
         key="plant_energy_total",
