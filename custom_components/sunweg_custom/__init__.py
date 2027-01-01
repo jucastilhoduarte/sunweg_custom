@@ -29,6 +29,7 @@ from homeassistant.helpers.update_coordinator import (
 )
 
 from .api import SunWegAPI, SunWegAPIError, SunWegAuthError
+from .energy import AnnualHistory, plant_local_date
 from .const import (
     DOMAIN,
     CONF_USERNAME,
@@ -80,6 +81,16 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         _LOGGER.error("SunWEG API communication error: %s", err)
         raise ConfigEntryNotReady from err
 
+    annual_history = AnnualHistory()
+
+    async def async_fetch_month(year: int, month: int) -> object:
+        """Historical failures must not take unrelated sensors offline."""
+        try:
+            return await api.async_get_month_history(plant_id, year, month)
+        except SunWegAPIError:
+            _LOGGER.debug("SunWEG history request failed for %04d-%02d", year, month)
+            return None
+
     async def async_update_data() -> Dict[str, Any]:
         """Fetch the latest data from SunWEG for the configured plant."""
         try:
@@ -99,6 +110,19 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
                     data["_ultimaleitura_dt"] = naive_dt.replace(tzinfo=tz)
                 except Exception:  # pylint: disable=broad-except
                     data["_ultimaleitura_dt"] = None
+            # The plant clock, not the HA host or a potentially stale inverter
+            # reading, defines the current calendar year and month.
+            plant_date = plant_local_date(data.get("plant_tz"))
+            if plant_date is None:
+                data["_annual_energy_kwh"] = None
+                data["_annual_history_months"] = {}
+                data["_annual_history_stale_months"] = []
+            else:
+                data["_annual_energy_kwh"] = await annual_history.async_update(
+                    plant_date, async_fetch_month
+                )
+                data["_annual_history_months"] = annual_history.monthly_totals.copy()
+                data["_annual_history_stale_months"] = annual_history.stale_months.copy()
             return data
         except SunWegAuthError as err:
             # Authentication error implies token expiry; raise UpdateFailed to trigger a retry

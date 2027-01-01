@@ -1,0 +1,260 @@
+{
+  "2027-01": {
+    "success": true,
+    "graficomes": [
+      {
+        "tempoatual": "2027-01-01",
+        "energiapordia": 12.3
+      },
+      {
+        "tempoatual": "2027-01-02",
+        "energiapordia": 0
+      },
+      {
+        "tempoatual": "2027-01-03",
+        "energiapordia": 0
+      },
+      {
+        "tempoatual": "2027-01-04",
+        "energiapordia": 0
+      },
+      {
+        "tempoatual": "2027-01-05",
+        "energiapordia": 0
+      },
+      {
+        "tempoatual": "2027-01-06",
+        "energiapordia": 0
+      },
+      {
+        "tempoatual": "2027-01-07",
+        "energiapordia": 0
+      },
+      {
+        "tempoatual": "2027-01-08",
+        "energiapordia": 0
+      },
+      {
+        "tempoatual": "2027-01-09",
+        "energiapordia": 0
+      },
+      {
+        "tempoatual": "2027-01-10",
+        "energiapordia": 0
+      },
+      {
+        "tempoatual": "2027-01-11",
+        "energiapordia": 0
+      },
+      {
+        "tempoatual": "2027-01-12",
+        "energiapordia": 0
+      },
+      {
+        "tempoatual": "2027-01-13",
+        "energiapordia": 0
+      },
+      {
+        "tempoatual": "2027-01-14",
+        "energiapordia": 0
+      },
+      {
+        "tempoatual": "2027-01-15",
+        "energiapordia": 0
+      },
+      {
+        "tempoatual": "2027-01-16",
+        "energiapordia": 0
+      },
+      {
+        "tempoatual": "2027-01-17",
+        "energiapordia": 0
+      },
+      {
+        "tempoatual": "2027-01-18",
+        "energiapordia": 0
+      },
+      {
+        "tempoatual": "2027-01-19",
+        "energiapordia": 0
+      },
+      {
+        "tempoatual": "2027-01-20",
+        "energiapordia": 0
+      },
+      {
+        "tempoatual": "2027-01-21",
+        "energiapordia": 0
+      },
+      {
+        "tempoatual": "2027-01-22",
+        "energiapordia": 0
+      },
+      {
+        "tempoatual": "2027-01-23",
+        "energiapordia": 0
+      },
+      {
+        "tempoatual": "2027-01-24",
+        "energiapordia": 0
+      },
+      {
+        "tempoatual": "2027-01-25",
+        "energiapordia": 0
+      },
+      {
+        "tempoatual": "2027-01-26",
+        "energiapordia": 0
+      },
+      {
+        "tempoatual": "2027-01-27",
+        "energiapordia": 0
+      },
+      {
+        "tempoatual": "2027-01-28",
+        "energiapordia": 0
+      },
+      {
+        "tempoatual": "2027-01-29",
+        "energiapordia": 0
+      },
+      {
+        "tempoatual": "2027-01-30",
+        "energiapordia": 0
+      },
+      {
+        "tempoatual": "2027-01-31",
+        "energiapordia": 0
+      }
+    ]
+  },
+  "2026-12": {
+    "success": true,
+    "graficomes": [
+      {
+        "tempoatual": "Tue, 01 Dec 2026 00:00:00 GMT",
+        "energiapordia": 1
+      },
+      {
+        "tempoatual": "Wed, 02 Dec 2026 00:00:00 GMT",
+        "energiapordia": 2
+      },
+      {
+        "tempoatual": "Thu, 03 Dec 2026 00:00:00 GMT",
+        "energiapordia": 3
+      },
+      {
+        "tempoatual": "Fri, 04 Dec 2026 00:00:00 GMT",
+        "energiapordia": 4
+      },
+      {
+        "tempoatual": "Sat, 05 Dec 2026 00:00:00 GMT",
+        "energiapordia": 5
+      },
+      {
+        "tempoatual": "Sun, 06 Dec 2026 00:00:00 GMT",
+        "energiapordia": 6
+      },
+      {
+        "tempoatual": "Mon, 07 Dec 2026 00:00:00 GMT",
+        "energiapordia": 7
+      },
+      {
+        "tempoatual": "Tue, 08 Dec 2026 00:00:00 GMT",
+        "energiapordia": 8
+      },
+      {
+        "tempoatual": "Wed, 09 Dec 2026 00:00:00 GMT",
+        "energiapordia": 9
+      },
+      {
+        "tempoatual": "Thu, 10 Dec 2026 00:00:00 GMT",
+        "energiapordia": 10
+      },
+      {
+        "tempoatual": "Fri, 11 Dec 2026 00:00:00 GMT",
+        "energiapordia": 11
+      },
+      {
+        "tempoatual": "Sat, 12 Dec 2026 00:00:00 GMT",
+        "energiapordia": 12
+      },
+      {
+        "tempoatual": "Sun, 13 Dec 2026 00:00:00 GMT",
+        "energiapordia": 13
+      },
+      {
+        "tempoatual": "Mon, 14 Dec 2026 00:00:00 GMT",
+        "energiapordia": 14
+      },
+      {
+        "tempoatual": "Tue, 15 Dec 2026 00:00:00 GMT",
+        "energiapordia": 15
+      },
+      {
+        "tempoatual": "Wed, 16 Dec 2026 00:00:00 GMT",
+        "energiapordia": 16
+      },
+      {
+        "tempoatual": "Thu, 17 Dec 2026 00:00:00 GMT",
+        "energiapordia": 17
+      },
+      {
+        "tempoatual": "Fri, 18 Dec 2026 00:00:00 GMT",
+        "energiapordia": 18
+      },
+      {
+        "tempoatual": "Sat, 19 Dec 2026 00:00:00 GMT",
+        "energiapordia": 19
+      },
+      {
+        "tempoatual": "Sun, 20 Dec 2026 00:00:00 GMT",
+        "energiapordia": 20
+      },
+      {
+        "tempoatual": "Mon, 21 Dec 2026 00:00:00 GMT",
+        "energiapordia": 21
+      },
+      {
+        "tempoatual": "Tue, 22 Dec 2026 00:00:00 GMT",
+        "energiapordia": 22
+      },
+      {
+        "tempoatual": "Wed, 23 Dec 2026 00:00:00 GMT",
+        "energiapordia": 23
+      },
+      {
+        "tempoatual": "Thu, 24 Dec 2026 00:00:00 GMT",
+        "energiapordia": 24
+      },
+      {
+        "tempoatual": "Fri, 25 Dec 2026 00:00:00 GMT",
+        "energiapordia": 25
+      },
+      {
+        "tempoatual": "Sat, 26 Dec 2026 00:00:00 GMT",
+        "energiapordia": 26
+      },
+      {
+        "tempoatual": "Sun, 27 Dec 2026 00:00:00 GMT",
+        "energiapordia": 27
+      },
+      {
+        "tempoatual": "Mon, 28 Dec 2026 00:00:00 GMT",
+        "energiapordia": 28
+      },
+      {
+        "tempoatual": "Tue, 29 Dec 2026 00:00:00 GMT",
+        "energiapordia": 29
+      },
+      {
+        "tempoatual": "Wed, 30 Dec 2026 00:00:00 GMT",
+        "energiapordia": 30
+      },
+      {
+        "tempoatual": "Thu, 31 Dec 2026 00:00:00 GMT",
+        "energiapordia": 31
+      }
+    ]
+  }
+}

@@ -226,3 +226,10 @@ class SunWegAPI:
                 f"Failed to fetch viewresumov2 for plant {plant_id}: {data}"
             )
         return data
+
+    async def async_get_month_history(self, plant_id: str, year: int, month: int) -> Dict[str, Any]:
+        """Fetch daily actual production for the requested plant-local month."""
+        return await self._get_json(
+            "/usinas/graficomes",
+            params={"idusina": plant_id, "idinversor": "", "date": f"{month:02d}/{year}"},
+        )

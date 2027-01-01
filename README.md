@@ -81,3 +81,8 @@ Este repositório contém uma integração **não oficial** para o [Home Assista
 ## Contribuindo
 
 Sinta‑se à vontade para abrir issues ou enviar _pull requests_ para melhorias. Como esta é uma integração de terceiros, testes adicionais são sempre bem‑vindos.
+
+
+### Acumulado anual
+
+O sensor anual soma exclusivamente a produção diária real retornada por `/usinas/graficomes` para os meses do ano vigente no fuso da usina (`plant_tz`). O campo `eyear` não é utilizado, pois pode permanecer no ano anterior. A consulta do mês corrente ignora dias futuros e previsões. Meses encerrados são reconstruídos da API após reiniciar, mantidos em cache e revalidados a cada 24 horas. Se faltar qualquer mês ou dia necessário, o sensor fica desconhecido em vez de publicar um total parcial; uma falha na revalidação de um mês encerrado mantém seu último total validado em memória. O histórico e os IDs existentes no Home Assistant não são modificados. Diagnósticos incluem os totais mensais e os meses encerrados com revalidação pendente.

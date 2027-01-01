@@ -1,7 +1,7 @@
 """
 Sensor platform for the SunWEG integration.
 
-All sensors belong to a single device per plant and read data exclusively
+All sensors belong to a single device per plant and read data primarily
 from the viewresumov2 API endpoint, which provides energy totals, current
 power, inverter readings, environmental metrics, financial savings and status
 information in a single response.
@@ -363,6 +363,12 @@ class SunWegSensor(CoordinatorEntity, SensorEntity):
             return
         data = self.coordinator.data or {}
         reading_dt = data.get("_ultimaleitura_dt")
+        # The history endpoint can change independently of viewresumov2.
+        # Always propagate the verified annual value (including unknown) and
+        # recovery from a coordinator error, even if the inverter didn't update.
+        if self.entity_description.key == "plant_energy_year":
+            self.async_write_ha_state()
+            return
         if reading_dt == self._last_seen_reading_dt:
             return
         self._last_seen_reading_dt = reading_dt
